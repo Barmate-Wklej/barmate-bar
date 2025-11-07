@@ -40,3 +40,15 @@ dependencies {
 tasks.named('test') {
     useJUnitPlatform()
 }
+
+ext {
+    repositoryName = 'fwawrzyniak'
+}
+
+tasks.named('bootBuildImage') {
+    def baseImageName = "${repositoryName}/${project.name}".toLowerCase()
+    imageName = "${baseImageName}:${project.version}"
+    environment = [
+            "BP_JVM_VERSION": "17"
+    ]
+}
