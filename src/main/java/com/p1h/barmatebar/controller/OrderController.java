@@ -1,7 +1,7 @@
 package com.p1h.barmatebar.controller;
 
 import com.p1h.barmatebar.dto.OrderCreateRequest;
-import com.p1h.barmatebar.model.OrderReady;
+import com.p1h.barmatebar.dto.OrderReadyDto;
 import com.p1h.barmatebar.service.OrderService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
@@ -17,8 +17,8 @@ public class OrderController {
     private final OrderService orderService;
 
     @PostMapping
-    public ResponseEntity<OrderReady> processOrder(@RequestBody OrderCreateRequest orderCreateRequest) {
-        var orderReady = orderService.process(orderCreateRequest);
-        return ResponseEntity.ok(orderReady);
+    public ResponseEntity<OrderReadyDto> processOrder(@RequestBody OrderCreateRequest orderCreateRequest) {
+        var orderReadyDto = orderService.process(orderCreateRequest);
+        return ResponseEntity.ok(orderReadyDto);
     }
 }

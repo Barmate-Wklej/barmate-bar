@@ -8,5 +8,4 @@ import java.util.List;
 public class OrderCreateRequest {
     private String orderId;
     private Integer seatId;
-    private List<String> items;
 }
